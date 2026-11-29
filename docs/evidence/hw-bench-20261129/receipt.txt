@@ -1,0 +1,25 @@
+# omega-nano Hardware Bottleneck Receipt (2026-11-29)
+
+## Test Machines
+1. Apple Silicon macOS: Apple M2, macOS 26.6.2 (`bin/omega-nano-macos`, 100,400 B Mach-O arm64)
+2. DGX Spark Linux ARM64: NVIDIA Grace Cortex-X925/A725, Linux 7.0.0-1019-nvidia aarch64 (`bin/omega-nano-linux-arm64`, 55,380 B static ELF; `ldd`: `not a dynamic executable`)
+
+## Real Human Bottleneck: Cold-Start + 4-bit Inference + RAM Footprint vs Python 3
+- Prompt: `fn add(a, b) { x = a + b; return x; }`
+- Apple M2 macOS (20 cold-start runs):
+  - omega-nano : median=2.21 ms (min=2.04 ms), peak_rss=1,440 KB, bench=152,337 infer/sec (6,564 ns/infer)
+  - python3    : median=27.39 ms (min=25.41 ms), peak_rss=18,144 KB
+  - Delta      : 12.4x faster cold-start, 12.6x lower peak RAM
+- DGX Spark Grace Linux ARM64 (20 cold-start runs):
+  - omega-nano : median=0.256 ms (min=0.121 ms), peak_rss=192 KB, bench=105,242 infer/sec (9,501 ns/infer)
+  - python3    : median=8.207 ms (min=7.892 ms), peak_rss=9,448 KB
+  - Delta      : 32.0x faster cold-start, 49.2x lower peak RAM
+
+## 3-Way Cross-Chip & Oracle Bit-Exact SHA-256 Parity
+- Apple M2 macOS          : INFER class=CODE_EDIT class_id=0 logits=[2280,-760,-760,-760] sha256=6bcc3e717bdfadafbd38e30bd0a9dbcef0dafe20042fb2b0f46b243d3abba103
+- DGX Spark Grace ARM64   : INFER class=CODE_EDIT class_id=0 logits=[2280,-760,-760,-760] sha256=6bcc3e717bdfadafbd38e30bd0a9dbcef0dafe20042fb2b0f46b243d3abba103
+- Independent Python 3    : PY_INFER logits=[2280, -760, -760, -760] sha256=6bcc3e717bdfadafbd38e30bd0a9dbcef0dafe20042fb2b0f46b243d3abba103
+- Spark selftest          : SELFTEST_PASS refinery_strassen49=EXACT_16/16 neg_corrupt_caught=1/1 track3_carry=CONSERVED_100 neg_quant_drift=CAUGHT i4_codec=16/16 infer_routes=4/4
+
+## Exclusions / NOT_RUN
+- `bin/omega-nano-linux-x86_64` compiled cleanly (428,908 B static ELF); x86_64 physical execution is NOT_RUN.
