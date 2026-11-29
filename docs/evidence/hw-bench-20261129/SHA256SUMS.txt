@@ -1,1 +1,2 @@
 4d5c4271c4f59a2a1d5ff569dff4012067424c3f0fe99032655081804a0b8aba  docs/evidence/hw-bench-20261129/receipt.txt
+6c9e6db8da6f5ea5bb6b8872d15766ff5372dec426580cad85e5bfc4eb2ba2bb  docs/evidence/hw-bench-20261129/imac_i5_7500_baremetal_receipt.txt
