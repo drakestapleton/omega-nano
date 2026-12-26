@@ -42,4 +42,4 @@ Shipping a small local AI feature inside a desktop app (like `M3 Code`), game, d
 
 ## License
 
-Licensed under **Apache-2.0 WITH LLVM-exception** (`LICENSE`). See `NOTICE` for trademark reservations.
+Licensed under the **MIT License** (`LICENSE`). See `NOTICE` for trademark reservations.
